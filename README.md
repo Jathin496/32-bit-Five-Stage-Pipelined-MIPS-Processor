@@ -418,45 +418,49 @@ The testbench uses `$dumpfile` and `$dumpvars` to record the simulation signals.
 ## 9. Project Structure
 
 ```text
-MIPS-32-bit-Pipelined-Processor/
+
+32-bit-Five-Stage-MIPS-Processor/
 │
 ├── README.md
 │
 ├── src/
 │   ├── top.v
-│   ├── pc.v
-│   ├── pc_plus4.v
-│   ├── instruction_memory.v
-│   ├── registers.v
-│   ├── control_unit.v
-│   ├── sign_extend.v
-│   ├── alu.v
-│   ├── alu_control.v
-│   ├── branch_target_adder.v
-│   ├── forwarding_unit.v
-│   ├── hazard_detection_unit.v
-│   ├── data_memory.v
-│   ├── if_id.v
-│   ├── id_ex.v
-│   ├── ex_mem.v
-│   ├── mem_wb.v
-│   ├── mux2.v
-│   └── mux3.v
+│   ├── IF/
+│   │   ├── pc.v
+│   │   ├── pc_plus4.v
+│   │   └── instruction_memory.v
+│   ├── ID/
+│   │   ├── control_unit.v
+│   │   ├── if_id.v
+│   │   ├── registers.v
+│   │   └── sign_extend.v
+│   ├── EX/
+│   │   ├── alu.v
+│   │   ├── alu_control.v
+│   │   ├── branch_target_adder.v
+│   │   ├── forwarding_unit.v
+│   │   ├── hazard_detection_unit.v
+│   │   └── id_ex.v
+│   ├── MEM/
+│   │   ├── data_memory.v
+│   │   └── ex_mem.v
+│   ├── WB/
+│   │   └── mem_wb.v
+│   └── common/
+│       ├── mux2.v
+│       └── mux3.v
 │
 ├── testbench/
 │   └── top_tb.v
 │
 ├── simulation/
-│   ├── waveforms/
-│   │   ├── 01_pipeline_forwarding.png
-│   │   ├── 02_load_use_hazard.png
-│   │   ├── 03_branch_handling.png
-│   │   ├── 04_jump_handling.png
-│   │   ├── 05_memory_writeback.png
-│   │   └── 06_final_test_pass.png
-│   │
-│   ├── waveform.vcd
-│   └── mips_final.gtkw
+│   └── waveforms/
+│       ├── 01_pipeline_forwarding.png
+│       ├── 02_load_use_hazard.png
+│       ├── 03_branch_handling.png
+│       ├── 04_jump_handling.png
+│       ├── 05_memory_writeback.png
+│       └── 06_final_test_pass.png
 │
 └── docs/
     └── reference_datapath.png

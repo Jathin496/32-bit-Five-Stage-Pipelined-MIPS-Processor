@@ -392,7 +392,7 @@ The testbench reports `OVERALL RESULT: PASS` when all the specified register and
 Compile the Verilog source files and testbench using Icarus Verilog:
 
 ```bash
-iverilog -g2012 -s top_tb -o mips_sim src/*.v testbench/top_tb.v
+iverilog -g2012 -s top_tb -o mips_sim src/top.v src/IF/*.v src/ID/*.v src/EX/*.v src/MEM/*.v src/WB/*.v src/common/*.v testbench/top_tb.v
 ```
 
 Run the simulation:

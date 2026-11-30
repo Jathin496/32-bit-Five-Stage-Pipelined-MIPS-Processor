@@ -19,6 +19,7 @@ Pipeline registers are used between consecutive stages to hold instruction data 
 
 The processor is organized around the following datapath:
 
+```mermaid
 flowchart LR
     A["Instruction Fetch (IF)"] --> B["Instruction Decode (ID)"]
     B --> C["Execute (EX)"]
@@ -31,6 +32,8 @@ flowchart LR
     G["Forwarding Unit"] -.-> C
     C -.-> A
     B -.-> A
+```
+
 
 The major components include:
 
